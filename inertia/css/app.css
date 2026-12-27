@@ -992,6 +992,13 @@ input {
   margin-bottom: 32px;
 }
 @media (max-width: 700px) {
+  .super-admin__tabs {
+    overflow-x: auto;
+  }
+  .super-admin__tabs button {
+    flex: 1 0 auto;
+    white-space: nowrap;
+  }
   .page-erreur-systeme__hero {
     padding: 142px 0 76px;
   }
@@ -1665,6 +1672,39 @@ input {
   color: var(--ink-2);
   font-size: 13px;
 }
+.super-admin__tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 18px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--card);
+}
+.super-admin__tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.super-admin__tabs button:hover {
+  background: color-mix(in srgb, var(--bleu-mairie) 7%, var(--card));
+  color: var(--bleu-mairie);
+}
+.super-admin__tabs .super-admin__tab--active {
+  background: var(--bleu-mairie);
+  color: #fff;
+}
 .super-admin__stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1722,6 +1762,47 @@ input {
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   background: var(--card);
+}
+.super-admin__establishments {
+  margin-bottom: 22px;
+}
+.super-admin__establishment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+}
+.super-admin__establishment {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 82px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+.super-admin__establishment-copy {
+  min-width: 0;
+}
+.super-admin__establishment-copy strong,
+.super-admin__establishment-copy span {
+  display: block;
+}
+.super-admin__establishment-copy strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.super-admin__establishment-copy span {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.super-admin__establishment-status {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
 }
 .super-admin__toolbar {
   display: flex;
@@ -1880,6 +1961,16 @@ input {
   .verification-publique {
     align-items: start;
     grid-template-columns: auto 1fr;
+  }
+  .super-admin__establishment-grid {
+    grid-template-columns: 1fr;
+  }
+  .super-admin__establishment {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .super-admin__establishment-status {
+    grid-column: 2;
+    justify-items: start;
   }
   .verification-publique__etat {
     grid-column: 2;

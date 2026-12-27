@@ -1,6 +1,15 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
-import { Building2, CheckCircle2, Clock3, Search, ShieldCheck, Users } from 'lucide-vue-next'
+import {
+  Building2,
+  CheckCircle2,
+  Clock3,
+  LayoutDashboard,
+  Search,
+  ShieldCheck,
+  Users,
+} from 'lucide-vue-next'
+import { usePage } from '@inertiajs/vue3'
 import Page from '~/components/page.vue'
 
 type Role = 'super_admin' | 'admin_etablissement' | 'employé'
@@ -13,56 +22,16 @@ type AdminUser = {
   role: Role
   validate: boolean
 }
+type AdminTab = 'dashboard' | 'users' | 'establishments'
 
-const users = ref<AdminUser[]>([
-  {
-    id: 1,
-    fullName: 'Havi Du',
-    email: 'havi@example.cd',
-    poste: 'Administrateur système',
-    etablissement: 'Mairie de Lubumbashi',
-    role: 'super_admin',
-    validate: true,
-  },
-  {
-    id: 2,
-    fullName: 'Aline Mbuyi',
-    email: 'aline.mbuyi@example.cd',
-    poste: 'Responsable d’état civil',
-    etablissement: 'Commune de Lubumbashi',
-    role: 'admin_etablissement',
-    validate: true,
-  },
-  {
-    id: 3,
-    fullName: 'Patrick Ilunga',
-    email: 'patrick.ilunga@example.cd',
-    poste: 'Agent administratif',
-    etablissement: 'Commune de Kampemba',
-    role: 'employé',
-    validate: false,
-  },
-  {
-    id: 4,
-    fullName: 'Sarah Kabeya',
-    email: 'sarah.kabeya@example.cd',
-    poste: 'Agent d’état civil',
-    etablissement: 'Mairie de Lubumbashi',
-    role: 'employé',
-    validate: true,
-  },
-  {
-    id: 5,
-    fullName: 'Jean Kalala',
-    email: 'jean.kalala@example.cd',
-    poste: 'Secrétaire',
-    etablissement: 'Commune de Kenya',
-    role: 'employé',
-    validate: false,
-  },
-])
+const page = usePage()
+const users = ref<AdminUser[]>(
+  Array.isArray(page.props.users) ? (page.props.users as AdminUser[]) : []
+)
 
 const search = ref('')
+const establishmentSearch = ref('')
+const activeTab = ref<AdminTab>('dashboard')
 const editingId = ref<number | null>(null)
 const drafts = reactive<Record<number, AdminUser>>({})
 const filteredUsers = computed(() => {
@@ -81,6 +50,29 @@ const stats = computed(() => ({
   pending: users.value.filter((user) => !user.validate).length,
   establishments: new Set(users.value.map((user) => user.etablissement).filter(Boolean)).size,
 }))
+
+const establishments = computed(() => {
+  const grouped = new Map<
+    string,
+    { name: string; users: number; validated: number; pending: number }
+  >()
+
+  users.value.forEach((user) => {
+    const name = user.etablissement?.trim()
+    if (!name) return
+
+    const current = grouped.get(name) ?? { name, users: 0, validated: 0, pending: 0 }
+    current.users += 1
+    if (user.validate) current.validated += 1
+    else current.pending += 1
+    grouped.set(name, current)
+  })
+
+  const query = establishmentSearch.value.trim().toLocaleLowerCase()
+  return Array.from(grouped.values())
+    .filter((establishment) => !query || establishment.name.toLocaleLowerCase().includes(query))
+    .sort((left, right) => left.name.localeCompare(right.name))
+})
 
 const roleLabels: Record<Role, string> = {
   super_admin: 'Super-admin',
@@ -119,11 +111,43 @@ function cancelEdit(userId: number) {
     </template>
 
     <div class="super-admin__notice" role="status">
-      Maquette frontend : ces données sont fictives et les modifications restent temporaires dans
-      cette page.
+      Les modifications de comptes restent temporaires sur cette page.
     </div>
 
-    <div class="super-admin__stats">
+    <nav class="super-admin__tabs" role="tablist" aria-label="Sections d’administration">
+      <button
+        type="button"
+        role="tab"
+        :aria-selected="activeTab === 'dashboard'"
+        :class="{ 'super-admin__tab--active': activeTab === 'dashboard' }"
+        @click="activeTab = 'dashboard'"
+      >
+        <LayoutDashboard :size="16" />
+        Tableau de bord
+      </button>
+      <button
+        type="button"
+        role="tab"
+        :aria-selected="activeTab === 'users'"
+        :class="{ 'super-admin__tab--active': activeTab === 'users' }"
+        @click="activeTab = 'users'"
+      >
+        <Users :size="16" />
+        Comptes utilisateurs
+      </button>
+      <button
+        type="button"
+        role="tab"
+        :aria-selected="activeTab === 'establishments'"
+        :class="{ 'super-admin__tab--active': activeTab === 'establishments' }"
+        @click="activeTab = 'establishments'"
+      >
+        <Building2 :size="16" />
+        Entreprises
+      </button>
+    </nav>
+
+    <div v-if="activeTab === 'dashboard'" class="super-admin__stats">
       <article class="super-admin__stat">
         <span class="super-admin__stat-icon"><Users :size="18" /></span>
         <div>
@@ -154,7 +178,50 @@ function cancelEdit(userId: number) {
       </article>
     </div>
 
-    <section class="super-admin__panel">
+    <section v-if="activeTab === 'establishments'" class="super-admin__panel super-admin__establishments">
+      <div class="super-admin__toolbar">
+        <div>
+          <h2>Entreprises enregistrées</h2>
+          <p>{{ establishments.length }} établissement(s) trouvé(s)</p>
+        </div>
+        <label class="super-admin__search">
+          <Search :size="16" />
+          <input
+            v-model="establishmentSearch"
+            type="search"
+            placeholder="Rechercher une entreprise…"
+          />
+        </label>
+      </div>
+
+      <div class="super-admin__establishment-grid">
+        <article
+          v-for="establishment in establishments"
+          :key="establishment.name"
+          class="super-admin__establishment"
+        >
+          <span class="super-admin__stat-icon"><Building2 :size="18" /></span>
+          <div class="super-admin__establishment-copy">
+            <strong>{{ establishment.name }}</strong>
+            <span>{{ establishment.users }} utilisateur(s) enregistré(s)</span>
+          </div>
+          <div class="super-admin__establishment-status">
+            <span class="super-admin__status super-admin__status--ok">
+              {{ establishment.validated }} validé(s)
+            </span>
+            <span v-if="establishment.pending" class="super-admin__status">
+              {{ establishment.pending }} en attente
+            </span>
+          </div>
+        </article>
+
+        <div v-if="establishments.length === 0" class="super-admin__empty">
+          Aucun établissement ne correspond à cette recherche.
+        </div>
+      </div>
+    </section>
+
+    <section v-if="activeTab === 'users'" class="super-admin__panel">
       <div class="super-admin__toolbar">
         <div>
           <h2>Comptes utilisateurs</h2>

@@ -11,8 +11,7 @@ const afficherAdministration = ref(false)
 const page = usePage()
 
 function synchroniserVue() {
-  afficherAdministration.value =
-    page.props.user?.role === 'super_admin' && window.location.hash === '#super-admin'
+  afficherAdministration.value = page.props.user?.role === 'super_admin'
 }
 
 onMounted(() => {
