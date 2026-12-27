@@ -1,13 +1,35 @@
 <script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue'
+import { usePage } from '@inertiajs/vue3'
 import { Activity, CloudOff, FilePlus2, ShieldAlert } from 'lucide-vue-next'
 import FormulaireDeclaration from '~/components/formulaire_declaration.vue'
 import Page from '~/components/page.vue'
 import AppLayout from '~/layouts/app.vue'
+import SuperAdminPanel from '~/components/super_admin_panel.vue'
+
+const afficherAdministration = ref(false)
+const page = usePage()
+
+function synchroniserVue() {
+  afficherAdministration.value =
+    page.props.user?.role === 'super_admin' && window.location.hash === '#super-admin'
+}
+
+onMounted(() => {
+  synchroniserVue()
+  window.addEventListener('hashchange', synchroniserVue)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('hashchange', synchroniserVue)
+})
 </script>
 
 <template>
   <AppLayout>
+    <SuperAdminPanel v-if="afficherAdministration" />
     <Page
+      v-else
       title="Nouvelle déclaration de naissance"
       description="Saisissez les informations du dossier. Vos données restent enregistrées uniquement sur cet appareil."
     >
