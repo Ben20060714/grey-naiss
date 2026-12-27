@@ -1656,6 +1656,226 @@ input {
   font-size: 13px;
   font-weight: 600;
 }
+.super-admin__notice {
+  margin: -8px 0 20px;
+  padding: 11px 14px;
+  border: 1px solid color-mix(in srgb, var(--ocre-mairie) 38%, var(--line));
+  border-radius: var(--r);
+  background: color-mix(in srgb, var(--ocre-mairie) 12%, var(--card));
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.super-admin__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.super-admin__stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 92px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--card);
+}
+.super-admin__stat-icon {
+  display: grid;
+  flex: 0 0 38px;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bleu-mairie) 10%, var(--card));
+  color: var(--bleu-mairie);
+}
+.super-admin__stat-icon--ok {
+  background: color-mix(in srgb, var(--ok) 12%, var(--card));
+  color: var(--ok);
+}
+.super-admin__stat-icon--warning {
+  background: color-mix(in srgb, var(--ocre-mairie) 17%, var(--card));
+  color: var(--ocre-texte);
+}
+.super-admin__stat div,
+.super-admin__table td {
+  min-width: 0;
+}
+.super-admin__stat div {
+  display: grid;
+  gap: 2px;
+}
+.super-admin__stat div span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.super-admin__stat strong {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+}
+.super-admin__panel {
+  overflow: visible;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--card);
+}
+.super-admin__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.super-admin__toolbar h2 {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+.super-admin__toolbar p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.super-admin__search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: min(100%, 300px);
+  height: 38px;
+  padding: 0 11px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+  color: var(--muted);
+}
+.super-admin__search:focus-within {
+  border-color: var(--bleu-mairie);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.super-admin__search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+.super-admin__table-wrap {
+  overflow-x: auto;
+}
+.super-admin__table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.super-admin__table th {
+  padding: 12px 16px;
+  background: color-mix(in srgb, var(--paper) 65%, var(--card));
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.super-admin__table td {
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  vertical-align: middle;
+}
+.super-admin__table td strong,
+.super-admin__table td > span:not(.super-admin__role):not(.super-admin__status) {
+  display: block;
+  overflow: hidden;
+  max-width: 260px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.super-admin__table td strong {
+  font-weight: 550;
+}
+.super-admin__table td > span:not(.super-admin__role):not(.super-admin__status) {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.super-admin__role,
+.super-admin__status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bleu-mairie) 9%, var(--card));
+  color: var(--bleu-mairie);
+  font-size: 11px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.super-admin__role--super_admin {
+  background: color-mix(in srgb, var(--ocre-mairie) 18%, var(--card));
+  color: var(--ocre-texte);
+}
+.super-admin__status {
+  background: color-mix(in srgb, #d29a43 14%, var(--card));
+  color: var(--ocre-texte);
+}
+.super-admin__status--ok {
+  background: color-mix(in srgb, var(--ok) 12%, var(--card));
+  color: var(--ok);
+}
+.super-admin__row-action {
+  text-align: right;
+  white-space: nowrap;
+}
+.super-admin__editing {
+  color: var(--muted);
+  font-size: 12px;
+}
+.super-admin__edit-row td {
+  padding: 0 16px 16px;
+  background: color-mix(in srgb, var(--paper) 55%, var(--card));
+}
+.super-admin__edit-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--card);
+}
+.super-admin__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.super-admin__check input {
+  accent-color: var(--bleu-mairie);
+}
+.super-admin__edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.super-admin__empty {
+  padding: 34px 16px !important;
+  color: var(--muted) !important;
+  text-align: center;
+}
 @media (max-width: 700px) {
   .verification-publique {
     align-items: start;
@@ -1668,6 +1888,12 @@ input {
   }
   .tableau-agent {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .super-admin__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .super-admin__edit-form {
+    grid-template-columns: 1fr;
   }
 }
 
